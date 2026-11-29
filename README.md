@@ -105,12 +105,12 @@ integration.
 
 ### Relays
 
-Enable the Relays app, then configure up to six switch entities. Each relay uses
-`relays/relayX` for its switch command and retained state, where `X` is its slot
-number from 1 to 6. Send `Switch` to toggle it. Relay state changes are published
-as `on` or `off`; relays do not support brightness or the Lights on/off-only
-setting. On startup, `relays/relayX/enabled` reports whether the app and slot
-are enabled and have an entity selected.
+Enable the Relays app, then configure up to six switch or automation entities.
+Each relay uses `relays/relayX` for its switch command and retained state, where
+`X` is its slot number from 1 to 6. Send `Switch` to toggle it. Relay state
+changes are published as `on` or `off`; relays do not support brightness or the
+Lights on/off-only setting. On startup, `relays/relayX/enabled` reports whether
+the app and slot are enabled and have an entity selected.
 
 Each relay name can be changed through its name text entity and is published to
 `relays/relayX/name`. Its image selector offers `Switch`, `Automation`, and
@@ -129,4 +129,3 @@ In Home Assistant, open **Settings → Devices & services → MQTT → Listen to
 ## Related projects
 
 - Arduino dashboard: [Lamsand/ha-arduino-dashboard](https://github.com/Lamsand/ha-arduino-dashboard)
-- Home Assistant integration: [Lamsand/ha-arduino-dashboard-integration](https://github.com/Lamsand/ha-arduino-dashboard-integration)

@@ -111,7 +111,7 @@ class CustomOptionsFlowHandler(config_entries.OptionsFlow):
                         ),
                     ): selector.EntitySelector(
                         selector.EntitySelectorConfig(
-                            domain=["switch"],
+                            domain=["switch", "automation"],
                             multiple=False,
                         )
                     ),

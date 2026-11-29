@@ -18,7 +18,7 @@ _LOGGER = logging.getLogger(__name__)
 
 
 class RelaysApp(DashboardApp):
-    """Control configured Home Assistant switches through MQTT."""
+    """Control configured Home Assistant switches and automations through MQTT."""
 
     def __init__(self, hass, entry: ConfigEntry, options: dict[str, object]):
         super().__init__(
@@ -174,12 +174,19 @@ class RelaysApp(DashboardApp):
         message: ReceiveMessage,
         entity_id: str,
     ) -> None:
-        """Toggle a switch when its MQTT command is received."""
+        """Toggle the configured switch or automation for an MQTT command."""
         if message.payload != "Switch":
             return
 
+        entity_domain = entity_id.split(".", maxsplit=1)[0]
+        if entity_domain not in {"switch", "automation"}:
+            _LOGGER.warning(
+                "Ignoring relay command for unsupported entity: %s", entity_id
+            )
+            return
+
         await self.hass.services.async_call(
-            "switch", "toggle", {"entity_id": entity_id}
+            entity_domain, "toggle", {"entity_id": entity_id}
         )
 
     async def _async_on_relay_state_change(self, event) -> None:
