@@ -113,7 +113,7 @@ Lights on/off-only setting. On startup, `relays/relayX/enabled` reports whether
 the app and slot are enabled and have an entity selected.
 
 Each relay name can be changed through its name text entity and is published to
-`relays/relayX/name`. Its image selector offers `Switch`, `Automation`, and
+`relays/relayX/name`. Its image selector offers `Slider`, `Automation`, and
 `Custom`; the selection is published to `relays/relayX/image`. Relay image
 customization uses the **Custom image string** text entity and
 `relays/relayX/image/custom`.

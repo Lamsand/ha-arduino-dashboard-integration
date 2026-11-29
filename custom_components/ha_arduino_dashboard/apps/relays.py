@@ -55,6 +55,8 @@ class RelaysApp(DashboardApp):
     def _get_relay_image(options: dict[str, object], relay: int) -> str:
         """Return the configured relay image or its default."""
         image = options.get(f"relays_relay_{relay}_image")
+        if image == "Switch":
+            return "Slider"
         return (
             image
             if isinstance(image, str) and image in RELAY_IMAGE_OPTIONS

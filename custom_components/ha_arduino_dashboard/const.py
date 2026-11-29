@@ -11,5 +11,5 @@ LAMP_IMAGE_OPTIONS = (
 )
 DEFAULT_LAMP_IMAGE = "Globe lamp"
 DEFAULT_RELAY_NAME = "Default"
-RELAY_IMAGE_OPTIONS = ("Switch", "Automation", "Custom")
-DEFAULT_RELAY_IMAGE = "Switch"
+RELAY_IMAGE_OPTIONS = ("Slider", "Automation", "Custom")
+DEFAULT_RELAY_IMAGE = "Slider"
