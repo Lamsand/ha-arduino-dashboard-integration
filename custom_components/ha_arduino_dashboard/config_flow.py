@@ -91,6 +91,37 @@ class CustomOptionsFlowHandler(config_entries.OptionsFlow):
                 }
             )
 
+        relays_schema = {
+            vol.Optional(
+                "relays_enabled",
+                default=opts.get("relays_enabled", False),
+            ): selector.BooleanSelector(),
+        }
+        for relay in range(1, 7):
+            entity_key = f"relays_relay_{relay}_entity"
+            enabled_key = f"relays_relay_{relay}_enabled"
+            relays_schema.update(
+                {
+                    vol.Optional(
+                        entity_key,
+                        **(
+                            {"default": opts[entity_key]}
+                            if opts.get(entity_key)
+                            else {}
+                        ),
+                    ): selector.EntitySelector(
+                        selector.EntitySelectorConfig(
+                            domain=["switch"],
+                            multiple=False,
+                        )
+                    ),
+                    vol.Optional(
+                        enabled_key,
+                        default=opts.get(enabled_key, True),
+                    ): selector.BooleanSelector(),
+                }
+            )
+
         schema = vol.Schema(
             {
                 vol.Optional("car"): section(
@@ -212,6 +243,10 @@ class CustomOptionsFlowHandler(config_entries.OptionsFlow):
                 ),
                 vol.Optional("lights"): section(
                     vol.Schema(lights_schema),
+                    {"collapsed": True},
+                ),
+                vol.Optional("relays"): section(
+                    vol.Schema(relays_schema),
                     {"collapsed": True},
                 ),
             }

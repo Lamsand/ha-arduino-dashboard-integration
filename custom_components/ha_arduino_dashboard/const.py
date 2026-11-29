@@ -10,3 +10,6 @@ LAMP_IMAGE_OPTIONS = (
     "Custom (Arduino code defined)",
 )
 DEFAULT_LAMP_IMAGE = "Globe lamp"
+DEFAULT_RELAY_NAME = "Default"
+RELAY_IMAGE_OPTIONS = ("Switch", "Automation", "Custom")
+DEFAULT_RELAY_IMAGE = "Switch"

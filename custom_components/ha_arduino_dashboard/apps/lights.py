@@ -151,6 +151,7 @@ class LightsApp(DashboardApp):
             for suffix in ("name", "on_off", "image", "custom_image_string")
         }
         if not changed_keys.issubset(supported_keys):
+            self._options = dict(options)
             return False
 
         self._options = dict(options)

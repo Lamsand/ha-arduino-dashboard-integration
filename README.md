@@ -18,6 +18,7 @@ That goal is not reached yet. The integration currently supports only the apps l
 | Car | Included |
 | Energy | Included |
 | Lights | Included |
+| Relays | Included |
 | EVCC | Not integrated yet |
 | Heat pump | Not integrated yet |
 | Mower | Not integrated yet |
@@ -102,13 +103,28 @@ logic to choose and display this custom image. Changing a name, on-off setting,
 image, or custom image string publishes only that value and does not reload the
 integration.
 
+### Relays
+
+Enable the Relays app, then configure up to six switch entities. Each relay uses
+`relays/relayX` for its switch command and retained state, where `X` is its slot
+number from 1 to 6. Send `Switch` to toggle it. Relay state changes are published
+as `on` or `off`; relays do not support brightness or the Lights on/off-only
+setting. On startup, `relays/relayX/enabled` reports whether the app and slot
+are enabled and have an entity selected.
+
+Each relay name can be changed through its name text entity and is published to
+`relays/relayX/name`. Its image selector offers `Switch`, `Automation`, and
+`Custom`; the selection is published to `relays/relayX/image`. Relay image
+customization uses the **Custom image string** text entity and
+`relays/relayX/image/custom`.
+
 ## Enabling and disabling apps
 
-Car, Energy, and Lights can be enabled or disabled independently. Basics is always enabled. A disabled configurable app does not publish MQTT messages, and its Home Assistant device entry is removed when the integration reloads.
+Car, Energy, Lights, and Relays can be enabled or disabled independently. Basics is always enabled. A disabled configurable app does not publish MQTT messages, and its Home Assistant device entry is removed when the integration reloads.
 
 ## Checking MQTT messages
 
-In Home Assistant, open **Settings → Devices & services → MQTT → Listen to a topic**. Subscribe to `energy/#`, `car/#`, or `lights/#` to inspect the integration's messages.
+In Home Assistant, open **Settings → Devices & services → MQTT → Listen to a topic**. Subscribe to `energy/#`, `car/#`, `lights/#`, or `relays/#` to inspect the integration's messages.
 
 ## Related projects
 

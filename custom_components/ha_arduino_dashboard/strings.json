@@ -52,6 +52,24 @@
               "lights_lamp_6_entity": "Lamp 6 entity",
               "lights_lamp_6_enabled": "Lamp 6 enabled"
             }
+          },
+          "relays": {
+            "name": "Relays",
+            "data": {
+              "relays_enabled": "Enable relays",
+              "relays_relay_1_entity": "Relay 1 entity",
+              "relays_relay_1_enabled": "Relay 1 enabled",
+              "relays_relay_2_entity": "Relay 2 entity",
+              "relays_relay_2_enabled": "Relay 2 enabled",
+              "relays_relay_3_entity": "Relay 3 entity",
+              "relays_relay_3_enabled": "Relay 3 enabled",
+              "relays_relay_4_entity": "Relay 4 entity",
+              "relays_relay_4_enabled": "Relay 4 enabled",
+              "relays_relay_5_entity": "Relay 5 entity",
+              "relays_relay_5_enabled": "Relay 5 enabled",
+              "relays_relay_6_entity": "Relay 6 entity",
+              "relays_relay_6_enabled": "Relay 6 enabled"
+            }
           }
         }
       }

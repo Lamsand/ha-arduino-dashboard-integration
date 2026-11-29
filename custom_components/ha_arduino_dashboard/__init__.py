@@ -9,6 +9,7 @@ from .apps.basics import BasicsApp
 from .apps.car import CarApp
 from .apps.energy import EnergyApp
 from .apps.lights import LightsApp
+from .apps.relays import RelaysApp
 from .const import DOMAIN
 
 _LOGGER = logging.getLogger(__name__)
@@ -62,6 +63,14 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
         else:
             _remove_app_device(device_registry, "lights")
 
+        relays_app = RelaysApp(hass, entry, options)
+        relays_enabled = options.get("relays_enabled", False) is True
+        await relays_app.async_setup(enabled=relays_enabled)
+        if relays_enabled:
+            apps["relays"] = relays_app
+        else:
+            _remove_app_device(device_registry, "relays")
+
         await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
         entry.async_on_unload(entry.add_update_listener(update_listener))
         setup_complete = True
@@ -82,12 +91,18 @@ def _remove_app_device(device_registry: dr.DeviceRegistry, app_id: str) -> None:
 
 
 async def update_listener(hass: HomeAssistant, entry: ConfigEntry):
-    """Apply live lamp settings or reload for other option changes."""
+    """Apply live app settings or reload for other option changes."""
     entry_apps = hass.data.get(DOMAIN, {}).get(entry.entry_id, {})
-    lights_app = entry_apps.get("lights")
-    if lights_app is not None and await lights_app.async_apply_option_updates(
-        dict(entry.options)
-    ):
+    options = dict(entry.options)
+    live_update_applied = False
+    for app_name in ("lights", "relays"):
+        app = entry_apps.get(app_name)
+        if app is not None:
+            live_update_applied = (
+                await app.async_apply_option_updates(options) or live_update_applied
+            )
+
+    if live_update_applied:
         return
 
     await hass.config_entries.async_reload(entry.entry_id)
